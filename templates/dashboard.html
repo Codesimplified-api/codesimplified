@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <h1>Bienvenue {{ username }} 🎓</h1>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h1>Bienvenue dans ton espace membre 🎓</h1>
+
+    <p>📚 Cours Python Débutant :</p>
+    <ul>
+        <li>Module 1 : Introduction</li>
+        <li>Module 2 : Variables</li>
+        <li>Module 3 : Conditions</li>
+        <li>Module 4 : Boucles</li>
+    </ul>
+
+    <a href="/logout" class="btn-secondary">Se déconnecter</a>
+</div>
+<br><br>
+<a href="/cours">
+    <button>Voir le Mini Cours Python</button>
+</a>
+</body>
+</html>
