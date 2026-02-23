@@ -1,27 +1,53 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <h1>Bienvenue {{ username }} 🎓</h1>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>Mon Dashboard - RASEN IMMO</title>
+    <style>
+        body { font-family: Arial; background:#f1f5f9; }
+        .container { width:90%; margin:auto; }
+        .card {
+            background:white;
+            padding:15px;
+            margin:15px 0;
+            border-radius:10px;
+            box-shadow:0 4px 10px rgba(0,0,0,0.1);
+        }
+        img { width:100%; max-height:200px; object-fit:cover; }
+        a {
+            text-decoration:none;
+            padding:8px 12px;
+            border-radius:6px;
+            margin-right:10px;
+        }
+        .delete { background:#dc2626; color:white; }
+        .back { background:#2563eb; color:white; }
+    </style>
 </head>
 <body>
 
 <div class="container">
-    <h1>Bienvenue dans ton espace membre 🎓</h1>
+    <h2>Bienvenue {{ session.get("username") }}</h2>
 
-    <p>📚 Cours Python Débutant :</p>
-    <ul>
-        <li>Module 1 : Introduction</li>
-        <li>Module 2 : Variables</li>
-        <li>Module 3 : Conditions</li>
-        <li>Module 4 : Boucles</li>
-    </ul>
+    <a href="/" class="back">← Retour accueil</a>
+    <a href="/create" class="back">+ Publier</a>
 
-    <a href="/logout" class="btn-secondary">Se déconnecter</a>
+    {% for annonce in annonces %}
+        <div class="card">
+            <img src="{{ url_for('static', filename='uploads/' + annonce[6]) }}">
+            <h3>{{ annonce[1] }}</h3>
+            <p>{{ annonce[2] }}</p>
+            <p><strong>Prix :</strong> {{ annonce[3] }}</p>
+            <p><strong>Localisation :</strong> {{ annonce[4] }}</p>
+            <p><strong>Téléphone :</strong> {{ annonce[5] }}</p>
+
+            <a href="/delete/{{ annonce[0] }}" class="delete">
+                Supprimer
+            </a>
+        </div>
+    {% else %}
+        <p>Aucune annonce publiée.</p>
+    {% endfor %}
 </div>
-<br><br>
-<a href="/cours">
-    <button>Voir le Mini Cours Python</button>
-</a>
+
 </body>
 </html>

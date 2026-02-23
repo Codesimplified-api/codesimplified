@@ -1,94 +1,143 @@
-from flask import Flask, render_template, request, redirect, session
-import sqlite3
+from flask import Flask, render_template, request, redirect, url_for, session
+import os
+import os
+from werkzeug.utils import secure_filename
 
 app = Flask(__name__)
-app.secret_key = "codesimplifiedsecret"
+app.config["UPLOAD_FOLDER"] = "static/uploads"
+app.secret_key = "rasen_secret_key"
 
-# Création base de données
-def init_db():
-    conn = sqlite3.connect("database.db")
-    c = conn.cursor()
-    c.execute("""
-        CREATE TABLE IF NOT EXISTS users (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-            username TEXT UNIQUE,
-            password TEXT,
-            paid INTEGER DEFAULT 0
-        )
-    """)
-    conn.commit()
-    conn.close()
 
-init_db()
-
+# ===============================
+# PAGE D'ACCUEIL (HUB)
+# ===============================
 @app.route("/")
-def home():
+def index():
     return render_template("index.html")
 
-@app.route("/paiement")
-def paiement():
-    return render_template("paiement.html")
 
-# INSCRIPTION
+# ===============================
+# AUTHENTIFICATION
+# ===============================
 @app.route("/register", methods=["GET", "POST"])
 def register():
     if request.method == "POST":
-        username = request.form["username"]
-        password = request.form["password"]
-
-        conn = sqlite3.connect("database.db")
-        c = conn.cursor()
-
-        try:
-            c.execute("INSERT INTO users (username, password) VALUES (?, ?)", (username, password))
-            conn.commit()
-        except:
-            return "Utilisateur déjà existant"
-
-        conn.close()
-        return redirect("/login")
-
+        return redirect(url_for("login"))
     return render_template("register.html")
 
-# LOGIN
+
 @app.route("/login", methods=["GET", "POST"])
 def login():
     if request.method == "POST":
-        username = request.form["username"]
-        password = request.form["password"]
-
-        conn = sqlite3.connect("database.db")
-        c = conn.cursor()
-        c.execute("SELECT * FROM users WHERE username=? AND password=?", (username, password))
-        user = c.fetchone()
-        conn.close()
-
-        if user:
-            session["user"] = username
-            return redirect("/dashboard")
-        else:
-            return "Identifiants incorrects"
-
+        session["user"] = request.form.get("username")
+        return redirect(url_for("dashboard"))
     return render_template("login.html")
 
+
+@app.route("/logout")
+def logout():
+    session.pop("user", None)
+    return redirect(url_for("index"))
+
+
+# ===============================
 # DASHBOARD
+# ===============================
 @app.route("/dashboard")
 def dashboard():
     if "user" not in session:
-        return redirect("/login")
+        return redirect(url_for("login"))
+    return render_template("dashboard.html")
 
+
+# ===============================
+# CREATION & PUBLICATION
+# ===============================
+@app.route("/create", methods=["GET", "POST"])
+def create():
+    if request.method == "POST":
+        return redirect(url_for("dashboard"))
+    return render_template("create.html")
+
+
+@app.route("/publier", methods=["GET", "POST"])
+def publier():
+    if request.method == "POST":
+        return redirect(url_for("dashboard"))
+    return render_template("publier.html")
+
+
+# ===============================
+# PAYMENT
+# ===============================
+@app.route("/payment")
+def payment():
+    return render_template("paiement.html")
+
+
+# ===============================
+# SECTIONS RASEN
+# ===============================
+@app.route("/immo")
+def immo():
+    import sqlite3
     conn = sqlite3.connect("database.db")
-    c = conn.cursor()
-    c.execute("SELECT paid FROM users WHERE username=?", (session["user"],))
-    result = c.fetchone()
+    conn.row_factory = sqlite3.Row
+    cursor = conn.cursor()
+
+    cursor.execute("SELECT * FROM annonces ORDER BY id DESC")
+    annonces = cursor.fetchall()
+
     conn.close()
 
-    if result and result[0] == 1:
-        return render_template("dashboard.html", username=session["user"])
-    else:
-        return "⚠️ Paiement non validé. Contactez-nous pour activer votre accès."
-@app.route("/cours")
-def cours():
-    return render_template("cours.html")
+    return render_template("immo.html", annonces=annonces)
+
+
+@app.route("/academy")
+def academy():
+    return render_template("academy.html")
+
+
+@app.route("/media")
+def media():
+    return render_template("media.html")
+
+@app.route("/publier_immo", methods=["GET", "POST"])
+def publier_immo():
+    import sqlite3
+
+    if request.method == "POST":
+        titre = request.form["titre"]
+        prix = request.form["prix"]
+        description = request.form["description"]
+        contact = request.form["contact"]
+
+        image = request.files["image"]
+
+        filename = None
+        if image and image.filename != "":
+            filename = secure_filename(image.filename)
+            image.save(os.path.join(app.config["UPLOAD_FOLDER"], filename))
+
+        conn = sqlite3.connect("database.db")
+        cursor = conn.cursor()
+
+        cursor.execute("""
+            INSERT INTO annonces (titre, prix, description, contact, image)
+            VALUES (?, ?, ?, ?, ?)
+        """, (titre, prix, description, contact, filename))
+
+        conn.commit()
+        conn.close()
+
+        return redirect("/immo")
+
+    return render_template("publier_immo.html")
+# ===============================
+# LANCEMENT
+# ===============================
+import os
+
 if __name__ == "__main__":
-    app.run(debug=True)
+    port = int(os.environ.get("PORT", 5000))
+    app.run(host="0.0.0.0", port=port)

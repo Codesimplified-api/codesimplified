@@ -1,22 +1,17 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Inscription</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>Test Register</title>
 </head>
 <body>
 
-<div class="container">
-    <h2>Créer un compte 📝</h2>
+<h2>Test Inscription</h2>
 
-    <form method="POST">
-        <input type="text" name="username" placeholder="Nom d'utilisateur" required><br><br>
-        <input type="password" name="password" placeholder="Mot de passe" required><br><br>
-        <button type="submit" class="btn">S'inscrire</button>
-    </form>
-
-    <p>Déjà un compte ? <a href="/login">Se connecter</a></p>
-</div>
+<form action="/register" method="POST">
+    <input type="text" name="username" placeholder="Username">
+    <input type="password" name="password" placeholder="Password">
+    <button type="submit">S'inscrire</button>
+</form>
 
 </body>
 </html>

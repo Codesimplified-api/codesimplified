@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Publier une annonce - RASEN IMMO</title>
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #f4f6f9;
+        }
+        .container {
+            width: 90%;
+            margin: auto;
+            margin-top: 20px;
+        }
+        input, textarea {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            margin-bottom: 15px;
+        }
+        button {
+            padding: 10px 15px;
+            background-color: #2563eb;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Publier une annonce</h2>
+
+    <form method="POST" enctype="multipart/form-data">
+
+        <label>Titre</label>
+        <input type="text" name="titre" required>
+
+        <label>Description</label>
+        <textarea name="description" required></textarea>
+
+        <label>Prix</label>
+        <input type="text" name="prix" required>
+
+        <label>Localisation</label>
+        <input type="text" name="localisation" required>
+
+        <label>Téléphone</label>
+        <input type="text" name="telephone" required>
+
+        <label>Image</label>
+        <input type="file" name="image" required>
+<label>
+    <input type="checkbox" name="premium">
+    Mettre en annonce Premium ⭐
+</label>
+
+        <button type="submit">Publier</button>
+
+    </form>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Publier une annonce</title>
+</head>
+<body>
+
+<h2>Publier une annonce immobilière</h2>
+
+<form method="POST" enctype="multipart/form-data">
+
+    <input type="text" name="titre" placeholder="Titre" required><br><br>
+
+    <input type="text" name="prix" placeholder="Prix" required><br><br>
+
+    <textarea name="description" placeholder="Description" required></textarea><br><br>
+
+    <input type="text" name="contact" placeholder="Contact" required><br><br>
+
+    <input type="file" name="image" required><br><br>
+
+    <button type="submit">Publier</button>
+
+</form>
+<br>
+<a href="/immo">Voir les annonces</a>
+
+</body>
+</html>

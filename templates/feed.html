@@ -1,0 +1,16 @@
+<h2>🏠 Annonces CodeSimplified Immo</h2>
+
+<a href="/create">+ Publier une annonce</a>
+
+<hr>
+
+{% for annonce in annonces %}
+    <div style="border:1px solid #ccc; padding:10px; margin:10px;">
+        <h3>{{ annonce[1] }}</h3>
+        <p><strong>Prix :</strong> {{ annonce[3] }}</p>
+        <p>{{ annonce[2] }}</p>
+        <small>Publié par : {{ annonce[0] }}</small>
+    </div>
+{% else %}
+    <p>Aucune annonce disponible.</p>
+{% endfor %}

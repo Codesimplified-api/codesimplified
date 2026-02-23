@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Rasen Immo</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f9;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background: #0f172a;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1000px;
+            margin: 30px auto;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 10px 15px;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            margin-bottom: 20px;
+        }
+
+        .btn:hover {
+            background: #1e40af;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+
+        .card h3 {
+            margin: 0 0 10px;
+        }
+
+        .price {
+            color: #16a34a;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .contact {
+            margin-top: 10px;
+            font-size: 14px;
+            color: #555;
+        }
+
+        .empty {
+            text-align: center;
+            color: gray;
+            margin-top: 50px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>🏠 Rasen Immo</h1>
+    <p>Trouvez votre maison idéale</p>
+</header>
+
+<div class="container">
+
+    <a href="/publier_immo" class="btn">+ Publier une annonce</a>
+
+    {% if annonces %}
+        {% for annonce in annonces %}
+            <div class="card">
+                <h3>{{ annonce[1] }}</h3>
+                <p class="price">{{ annonce[2] }} BIF</p>
+                <p>{{ annonce[3] }}</p>
+                <p class="contact">📞 Contact : {{ annonce[4] }}</p>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p class="empty">Aucune annonce disponible pour le moment.</p>
+    {% endif %}
+
+</div>
+
+</body>
+</html>
